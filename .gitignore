@@ -1,0 +1,13 @@
+# Entorno virtual de Python (cada persona crea el suyo)
+.venv/
+
+# Archivos temporales que genera Python al ejecutar o compilar
+__pycache__/
+*.pyc
+
+# Caché de pytest
+.pytest_cache/
+
+# Carpeta y paquete que se generan al empaquetar la entrega
+dist/
+*.tar.gz
