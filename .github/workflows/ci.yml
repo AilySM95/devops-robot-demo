@@ -1,0 +1,39 @@
+# Nombre que aparece en la pestaña Actions de GitHub
+name: Continuous Integration
+
+# EVENTOS que disparan el workflow:
+on:
+  # Cada vez que se sube código (push) a la rama main
+  push:
+    branches: [main]
+  # Cada vez que se abre o actualiza un Pull Request hacia main
+  pull_request:
+    branches: [main]
+
+# Permisos mínimos para el token que usa el workflow: solo leer el código
+permissions:
+  contents: read
+
+jobs:
+  # Un "job" (trabajo) llamado "test". Este nombre será el "check" que se
+  # podrá exigir más adelante al proteger la rama main.
+  test:
+    # Máquina virtual donde se ejecuta: un Ubuntu limpio que GitHub presta
+    runs-on: ubuntu-latest
+    steps:
+      # 1) Descargar el código del repositorio en la máquina virtual
+      - uses: actions/checkout@v4
+
+      # 2) Instalar Python 3.12 (la versión se escribe entre comillas
+      #    para que YAML no la lea como el número 3.12)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 3) Instalar las dependencias que indica requirements.txt (pytest)
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 4) Ejecutar las pruebas; si alguna falla, el workflow falla
+      - name: Run tests
+        run: python -m pytest -v
