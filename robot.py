@@ -12,4 +12,4 @@ def can_move(distance: float) -> bool:
 
     # Solo puede avanzar si la distancia es ESTRICTAMENTE mayor que 0.5 m.
     # Con exactamente 0.5 m la comparación da False, es decir, se detiene.
-    return distance > 0.1
+    return distance > 0.5
