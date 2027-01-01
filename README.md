@@ -77,3 +77,32 @@ una función (`can_move`) con unos pocos valores. No cubren el sensor real
 responden los motores en condiciones reales. Antes de desplegar en un robot
 físico harían falta, además, simulación, pruebas de integración, aprobación
 humana y un plan para volver atrás si algo falla.
+
+## Ampliación DevSecOps
+
+**¿Debe una vulnerabilidad detectada bloquear la entrega?**
+
+Sí, por defecto debe bloquearla, aunque conviene establecer excepciones
+controladas para evitar la parálisis del desarrollo. En mi pipeline, `pip-audit`
+hace fallar el check `test` y, como `main` está protegida, se bloquea el merge.
+Tiene sentido por tres motivos: detiene los fallos conocidos antes de
+integrarlos (prevención temprana), corregir antes del merge es más rápido y
+barato que mitigar una brecha en un entorno activo, y obliga al equipo a tratar
+la seguridad como un requisito de calidad al mismo nivel que las pruebas.
+
+El riesgo es el falso positivo: una vulnerabilidad no explotable, por ejemplo un
+fallo en una función de una librería que mi código nunca llama. Si el bloqueo es
+rígido, genera fatiga de alertas, retrasa la entrega sin motivo real y lleva a
+saltarse los controles. Por eso haría falta poder registrar excepciones
+justificadas para una vulnerabilidad concreta (`pip-audit` permite ignorar un
+identificador con `--ignore-vuln`), algo que mi pipeline no tiene configurado.
+
+**¿Incorporaría CodeQL?**
+
+CodeQL analiza el código fuente en busca de fallos de seguridad, mientras que
+`pip-audit` revisa las librerías, así que se complementan. En mi proyecto, de
+unas 15 líneas, no lo incorporaría: se revisa a mano en segundos y añadiría
+tiempo de ejecución y complejidad innecesarios. En un proyecto grande, con
+miles de líneas y varios desarrolladores, sí lo recomendaría: rastrear a mano
+cómo viajan los datos desde la entrada del usuario hasta funciones críticas es
+inviable, y CodeQL automatiza esa auditoría en cada Pull Request.
