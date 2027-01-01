@@ -37,3 +37,11 @@ jobs:
       # 4) Ejecutar las pruebas; si alguna falla, el workflow falla
       - name: Run tests
         run: python -m pytest -v
+
+      # 5) Auditar las dependencias: pip-audit busca vulnerabilidades conocidas
+      #    en requirements.txt. Si encuentra alguna, termina con código 1 y el
+      #    workflow falla, lo que bloquea el merge porque "test" es obligatorio.
+      - name: Audit dependencies
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
