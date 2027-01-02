@@ -6,7 +6,6 @@ Práctica: ciclo básico DevOps con GitHub Actions
 
 - **Claude** (Anthropic), asistente de IA generativa, usado desde su aplicación
   de chat. Modelo: Claude Sonnet 5.5.
-- Otras herramientas de IA generativa: ninguna.
 
 ## 2. Finalidad
 
